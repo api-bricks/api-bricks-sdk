@@ -42,7 +42,7 @@ paths:
               examples:
                 Example response:
                   value:
-                    time: '2026-11-30T06:12:28.6203949Z'
+                    time: '2026-12-01T06:16:06.3917298Z'
                     asset_id_base: BTC
                     asset_id_quote: USD
                     rate: 10000.0
@@ -52,7 +52,7 @@ paths:
               examples:
                 Example response:
                   value:
-                    time: '2026-11-30T06:12:28.6203949Z'
+                    time: '2026-12-01T06:16:06.3917298Z'
                     asset_id_base: BTC
                     asset_id_quote: USD
                     rate: 10000.0
@@ -62,7 +62,7 @@ paths:
               examples:
                 Example response:
                   value:
-                    time: '2026-11-30T06:12:28.6203949Z'
+                    time: '2026-12-01T06:16:06.3917298Z'
                     asset_id_base: BTC
                     asset_id_quote: USD
                     rate: 10000.0
@@ -72,7 +72,7 @@ paths:
               examples:
                 Example response:
                   value:
-                    time: '2026-11-30T06:12:28.6203949Z'
+                    time: '2026-12-01T06:16:06.3917298Z'
                     asset_id_base: BTC
                     asset_id_quote: USD
                     rate: 10000.0
