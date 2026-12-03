@@ -68,7 +68,7 @@
                 "examples": {
                   "Example response": {
                     "value": {
-                      "time": "2026-12-02T06:08:48.8560559Z",
+                      "time": "2026-12-03T06:07:14.3194146Z",
                       "asset_id_base": "BTC",
                       "asset_id_quote": "USD",
                       "rate": 10000.0
@@ -83,7 +83,7 @@
                 "examples": {
                   "Example response": {
                     "value": {
-                      "time": "2026-12-02T06:08:48.8560559Z",
+                      "time": "2026-12-03T06:07:14.3194146Z",
                       "asset_id_base": "BTC",
                       "asset_id_quote": "USD",
                       "rate": 10000.0
@@ -98,7 +98,7 @@
                 "examples": {
                   "Example response": {
                     "value": {
-                      "time": "2026-12-02T06:08:48.8560559Z",
+                      "time": "2026-12-03T06:07:14.3194146Z",
                       "asset_id_base": "BTC",
                       "asset_id_quote": "USD",
                       "rate": 10000.0
