@@ -18,6 +18,7 @@ paths:
         - Download
       summary: Download file from SEC EDGAR archive
       description: "Downloads a specific file from the SEC EDGAR archive using the accession number and filename.\nThe file is streamed directly from the SEC servers to the client.\n            \n### Accession Number Format\nAccession numbers must be in the format: 0000000000-00-000000 (10 digits, dash, 2 digits, dash, 6 digits)\n            \n### File Name Examples\n- Primary documents: `d123456d10k.htm`, `d789012d8k.htm`\n- XBRL files: `d123456d10k_htm.xml`, `FilingSummary.xml`\n- Exhibits: `d123456dexhibit99.htm`, `d123456dex101.htm`\n            \n### File Types\nThe endpoint supports downloading various file types from SEC filings:\n- HTML documents (.htm, .html)\n- XBRL files (.xml, .xsd)\n- Text files (.txt)\n- PDF files (.pdf)\n- Other document formats as submitted to SEC\n            \n:::tip\nYou can find available filenames for a specific filing using the `/v1/filings` endpoint first\n:::\n            \n:::warning\nThis endpoint streams files directly from the SEC. Large files may take longer to download.\n:::"
+      operationId: sec_get_download
       parameters:
         - name: accession_no
           in: query
@@ -36,11 +37,26 @@ paths:
         '200':
           description: File downloaded successfully
           content:
-            application/octet-stream: { }
-            text/html: { }
-            application/xml: { }
-            text/plain: { }
-            application/pdf: { }
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+            text/html:
+              schema:
+                type: string
+                format: binary
+            application/xml:
+              schema:
+                type: string
+                format: binary
+            text/plain:
+              schema:
+                type: string
+                format: binary
+            application/pdf:
+              schema:
+                type: string
+                format: binary
         '400':
           description: Invalid request parameters
           content:
@@ -74,6 +90,7 @@ paths:
         - Extractor
       summary: Extract and classify SEC filing content
       description: "Retrieves filing content from the EDGAR database and intelligently classifies it according to form type and item categories.\n\n### Supported Form Types\n\nForm Type | Description\n----------|------------\n8-K      | Current report filing\n10-K     | Annual report filing\n10-Q     | Quarterly report filing\n\n### Content Classification\n- 8-K forms: Content classified by item numbers (e.g., 1.01, 2.01)\n- 10-K/10-Q forms: Items categorized by their respective part and item structure\n\n:::note\nBoth HTML and plain text documents are supported for content extraction.\n:::"
+      operationId: sec_get_extractor
       parameters:
         - name: accession_number
           in: query
@@ -92,8 +109,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: { }
+                $ref: '#/components/schemas/Extractor.FilingExtractResultDto'
               examples:
                 Example Filing Extract:
                   value:
@@ -129,6 +145,7 @@ paths:
         - Extractor
       summary: Extract specific item content from SEC filing
       description: "Retrieves filing content from the EDGAR database and returns only the text content of the specified item number.\n\n### Item Number Format\n\nForm Type | Item Format Examples\n-----------|-------------------\n8-K       | 1.01, 2.01, 7.01\n10-K      | 1, 2, 3\n10-K/10-Q | PartI 1, PartII 2\n\n:::tip\nFor best results, ensure the item number matches exactly with the filing's structure.\n:::"
+      operationId: sec_get_extractor_item
       parameters:
         - name: accession_number
           in: query
@@ -174,6 +191,7 @@ paths:
         - Filings
       summary: Query SEC filing metadata
       description: "Retrieves metadata for SEC filings based on various filter criteria with pagination and sorting support.\n\n### Available Sort Fields\n\nField Name | Description\n-----------|-------------\nAccessionNumber | SEC filing accession number\nFilingDate | Date when filing was submitted\nAcceptanceDateTime | Date and time of filing acceptance\nReportDate | Date of the report\nSize | Size of the filing document\n\n### Date Format\nAll dates must be provided in YYYY-MM-DD format\n\n### Form Types\nForm types can be provided as comma-separated values, e.g.: \"10-K,8-K,10-Q\"\n\n### Pagination\nResults are always paginated. When `page_size` or `page_number` are omitted, defaults apply\n(`page_size`: 50, `page_number`: 1). Maximum `page_size` is 200. Use `page_number` to fetch additional pages.\n\n:::tip\nFor optimal performance, use date ranges and form types to narrow down your search\n:::"
+      operationId: sec_list_filings
       parameters:
         - name: cik
           in: query
@@ -295,6 +313,7 @@ paths:
         - Full Text
       summary: Full-text search of SEC filing documents
       description: "Search across SEC filing documents with advanced filtering and sorting capabilities.\n\n### Available Sort Fields\n\nField Name | Description\n-----------|-------------\nAccessionNumber | SEC filing accession number\nFormType | Type of the filing document\nFilingDate | Date when filing was submitted\nCompanyName | Name of the company\nCIK | Central Index Key\nDocumentFilename | Name of the filing document\nDocumentDescription | Description of the document\n\n### Search Options\n\nOption | Description\n--------|-------------\ntext_contains | Keywords that must appear in the document\ntext_not_contain | Keywords that must not appear in the document\n\n### Date Format\nAll dates must be provided in YYYY-MM-DD format\n\n### Pagination\nResults are always paginated. When `page_size` or `page_number` are omitted, defaults apply\n(`page_size`: 100, `page_number`: 1). Maximum `page_size` is 200. Use `page_number` to fetch additional pages.\n\n:::tip\nUse text_contains and text_not_contain with multiple keywords separated by commas for more precise searches\n:::\n\n:::note\nThe search is case-insensitive and supports partial word matches\n:::"
+      operationId: sec_list_full_text
       parameters:
         - name: form_type
           in: query
@@ -391,6 +410,7 @@ paths:
         - XBRL Converter
       summary: Convert XBRL data to JSON format
       description: "Converts XBRL data to JSON format using one of three possible input methods.\n\n### Input Methods\n\n1. HTML URL (htm-url)\n   - URL of the filing ending with .htm or .html\n   - Both filing URLs and index page URLs are accepted\n   - Example: https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm\n\n2. XBRL URL (xbrl-url)\n   - URL of the XBRL file ending with .xml\n   - Can be found in the dataFiles array from Query API\n   - Example: https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231_htm.xml\n\n3. Accession Number (accession-no)\n   - The SEC filing accession number\n   - Example: 0001564590-21-004599\n\n:::note\nOnly one of the three parameters should be provided. If multiple parameters are provided, the priority order is:\n1. htm-url\n2. xbrl-url\n3. accession-no\n:::\n\n### Supported Filing Types\n\n- Annual Reports (10-K)\n- Quarterly Reports (10-Q)\n- Current Reports (8-K)\n- Registration Statements (S-1, S-3)\n- Foreign Private Issuer Reports (20-F, 40-F)\n\n### Response Format\n\nThe API returns a JSON object containing:\n- Financial statements (Income Statement, Balance Sheet, Cash Flow Statement)\n- Accounting policies and footnotes\n- Company information\n- Filing metadata\n\n### Example Response\n```json\n{\n  \"StatementsOfIncome\": {\n    \"RevenueFromContractWithCustomerExcludingAssessedTax\": [\n      {\n        \"decimals\": \"-6\",\n        \"unitRef\": \"U_USD\",\n        \"period\": {\n          \"startDate\": \"2023-07-01\",\n          \"endDate\": \"2024-06-30\"\n        },\n        \"value\": \"245122000000\"\n      }\n    ]\n  }\n}\n```"
+      operationId: sec_get_xbrl_converter
       parameters:
         - name: htm-url
           in: query
@@ -657,6 +677,35 @@ components:
           type: string
           nullable: true
         source_file:
+          type: string
+          nullable: true
+      additionalProperties: false
+    Extractor.FilingExtractResultDto:
+      type: object
+      properties:
+        accession_number:
+          type: string
+          nullable: true
+        form_type:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Extractor.FilingItemDto'
+          nullable: true
+      additionalProperties: false
+      description: Represents the result of a filing extraction.
+    Extractor.FilingItemDto:
+      type: object
+      properties:
+        item_number:
+          type: string
+          nullable: true
+        item_title:
+          type: string
+          nullable: true
+        content:
           type: string
           nullable: true
       additionalProperties: false
