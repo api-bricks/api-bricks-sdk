@@ -288,13 +288,13 @@ paths:
               examples:
                 Example response:
                   value:
-                    - timestamp: '2024-09-05T11:29:04+00:00'
+                    - timestamp: '2024-09-05T11:29:04Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:03+00:00'
+                    - timestamp: '2024-09-05T11:29:03Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:02+00:00'
+                    - timestamp: '2024-09-05T11:29:02Z'
                       value: 56786.84840020827
                       composition: [ ]
             application/json:
@@ -305,13 +305,13 @@ paths:
               examples:
                 Example response:
                   value:
-                    - timestamp: '2024-09-05T11:29:04+00:00'
+                    - timestamp: '2024-09-05T11:29:04Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:03+00:00'
+                    - timestamp: '2024-09-05T11:29:03Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:02+00:00'
+                    - timestamp: '2024-09-05T11:29:02Z'
                       value: 56786.84840020827
                       composition: [ ]
             text/json:
@@ -322,13 +322,13 @@ paths:
               examples:
                 Example response:
                   value:
-                    - timestamp: '2024-09-05T11:29:04+00:00'
+                    - timestamp: '2024-09-05T11:29:04Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:03+00:00'
+                    - timestamp: '2024-09-05T11:29:03Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:02+00:00'
+                    - timestamp: '2024-09-05T11:29:02Z'
                       value: 56786.84840020827
                       composition: [ ]
             application/x-msgpack:
@@ -339,13 +339,13 @@ paths:
               examples:
                 Example response:
                   value:
-                    - timestamp: '2024-09-05T11:29:04+00:00'
+                    - timestamp: '2024-09-05T11:29:04Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:03+00:00'
+                    - timestamp: '2024-09-05T11:29:03Z'
                       value: 56786.84840020827
                       composition: [ ]
-                    - timestamp: '2024-09-05T11:29:02+00:00'
+                    - timestamp: '2024-09-05T11:29:02Z'
                       value: 56786.84840020827
                       composition: [ ]
   '/v1/indexes/{index_definition_id}/historySnapshot':
@@ -437,28 +437,28 @@ paths:
               examples:
                 Example response:
                   value:
-                    - time_period_start: '2024-09-05T08:00:00+00:00'
-                      time_period_end: '2024-09-05T09:00:00+00:00'
-                      time_open: '2024-09-05T08:00:44+00:00'
-                      time_close: '2024-09-05T08:59:44+00:00'
+                    - time_period_start: '2024-09-05T08:00:00Z'
+                      time_period_end: '2024-09-05T09:00:00Z'
+                      time_open: '2024-09-05T08:00:44Z'
+                      time_close: '2024-09-05T08:59:44Z'
                       value_open: 57146.1153570673
                       value_high: 57210.0651836076
                       value_low: 56950.4558254606
                       value_close: 56993.5152800002
                       value_count: 0
-                    - time_period_start: '2024-09-05T09:00:00+00:00'
-                      time_period_end: '2024-09-05T10:00:00+00:00'
-                      time_open: '2024-09-05T09:00:44+00:00'
-                      time_close: '2024-09-05T09:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T09:00:00Z'
+                      time_period_end: '2024-09-05T10:00:00Z'
+                      time_open: '2024-09-05T09:00:44Z'
+                      time_close: '2024-09-05T09:59:59.9Z'
                       value_open: 57000.6574615287
                       value_high: 57000.6574615287
                       value_low: 56650.5866347198
                       value_close: 56787.2920819528
                       value_count: 0
-                    - time_period_start: '2024-09-05T10:00:00+00:00'
-                      time_period_end: '2024-09-05T11:00:00+00:00'
-                      time_open: '2024-09-05T10:00:00+00:00'
-                      time_close: '2024-09-05T10:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T10:00:00Z'
+                      time_period_end: '2024-09-05T11:00:00Z'
+                      time_open: '2024-09-05T10:00:00Z'
+                      time_close: '2024-09-05T10:59:59.9Z'
                       value_open: 56787.2920819528
                       value_high: 56788.3686345929
                       value_low: 56786.7251004355
@@ -472,28 +472,28 @@ paths:
               examples:
                 Example response:
                   value:
-                    - time_period_start: '2024-09-05T08:00:00+00:00'
-                      time_period_end: '2024-09-05T09:00:00+00:00'
-                      time_open: '2024-09-05T08:00:44+00:00'
-                      time_close: '2024-09-05T08:59:44+00:00'
+                    - time_period_start: '2024-09-05T08:00:00Z'
+                      time_period_end: '2024-09-05T09:00:00Z'
+                      time_open: '2024-09-05T08:00:44Z'
+                      time_close: '2024-09-05T08:59:44Z'
                       value_open: 57146.1153570673
                       value_high: 57210.0651836076
                       value_low: 56950.4558254606
                       value_close: 56993.5152800002
                       value_count: 0
-                    - time_period_start: '2024-09-05T09:00:00+00:00'
-                      time_period_end: '2024-09-05T10:00:00+00:00'
-                      time_open: '2024-09-05T09:00:44+00:00'
-                      time_close: '2024-09-05T09:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T09:00:00Z'
+                      time_period_end: '2024-09-05T10:00:00Z'
+                      time_open: '2024-09-05T09:00:44Z'
+                      time_close: '2024-09-05T09:59:59.9Z'
                       value_open: 57000.6574615287
                       value_high: 57000.6574615287
                       value_low: 56650.5866347198
                       value_close: 56787.2920819528
                       value_count: 0
-                    - time_period_start: '2024-09-05T10:00:00+00:00'
-                      time_period_end: '2024-09-05T11:00:00+00:00'
-                      time_open: '2024-09-05T10:00:00+00:00'
-                      time_close: '2024-09-05T10:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T10:00:00Z'
+                      time_period_end: '2024-09-05T11:00:00Z'
+                      time_open: '2024-09-05T10:00:00Z'
+                      time_close: '2024-09-05T10:59:59.9Z'
                       value_open: 56787.2920819528
                       value_high: 56788.3686345929
                       value_low: 56786.7251004355
@@ -507,28 +507,28 @@ paths:
               examples:
                 Example response:
                   value:
-                    - time_period_start: '2024-09-05T08:00:00+00:00'
-                      time_period_end: '2024-09-05T09:00:00+00:00'
-                      time_open: '2024-09-05T08:00:44+00:00'
-                      time_close: '2024-09-05T08:59:44+00:00'
+                    - time_period_start: '2024-09-05T08:00:00Z'
+                      time_period_end: '2024-09-05T09:00:00Z'
+                      time_open: '2024-09-05T08:00:44Z'
+                      time_close: '2024-09-05T08:59:44Z'
                       value_open: 57146.1153570673
                       value_high: 57210.0651836076
                       value_low: 56950.4558254606
                       value_close: 56993.5152800002
                       value_count: 0
-                    - time_period_start: '2024-09-05T09:00:00+00:00'
-                      time_period_end: '2024-09-05T10:00:00+00:00'
-                      time_open: '2024-09-05T09:00:44+00:00'
-                      time_close: '2024-09-05T09:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T09:00:00Z'
+                      time_period_end: '2024-09-05T10:00:00Z'
+                      time_open: '2024-09-05T09:00:44Z'
+                      time_close: '2024-09-05T09:59:59.9Z'
                       value_open: 57000.6574615287
                       value_high: 57000.6574615287
                       value_low: 56650.5866347198
                       value_close: 56787.2920819528
                       value_count: 0
-                    - time_period_start: '2024-09-05T10:00:00+00:00'
-                      time_period_end: '2024-09-05T11:00:00+00:00'
-                      time_open: '2024-09-05T10:00:00+00:00'
-                      time_close: '2024-09-05T10:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T10:00:00Z'
+                      time_period_end: '2024-09-05T11:00:00Z'
+                      time_open: '2024-09-05T10:00:00Z'
+                      time_close: '2024-09-05T10:59:59.9Z'
                       value_open: 56787.2920819528
                       value_high: 56788.3686345929
                       value_low: 56786.7251004355
@@ -542,28 +542,28 @@ paths:
               examples:
                 Example response:
                   value:
-                    - time_period_start: '2024-09-05T08:00:00+00:00'
-                      time_period_end: '2024-09-05T09:00:00+00:00'
-                      time_open: '2024-09-05T08:00:44+00:00'
-                      time_close: '2024-09-05T08:59:44+00:00'
+                    - time_period_start: '2024-09-05T08:00:00Z'
+                      time_period_end: '2024-09-05T09:00:00Z'
+                      time_open: '2024-09-05T08:00:44Z'
+                      time_close: '2024-09-05T08:59:44Z'
                       value_open: 57146.1153570673
                       value_high: 57210.0651836076
                       value_low: 56950.4558254606
                       value_close: 56993.5152800002
                       value_count: 0
-                    - time_period_start: '2024-09-05T09:00:00+00:00'
-                      time_period_end: '2024-09-05T10:00:00+00:00'
-                      time_open: '2024-09-05T09:00:44+00:00'
-                      time_close: '2024-09-05T09:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T09:00:00Z'
+                      time_period_end: '2024-09-05T10:00:00Z'
+                      time_open: '2024-09-05T09:00:44Z'
+                      time_close: '2024-09-05T09:59:59.9Z'
                       value_open: 57000.6574615287
                       value_high: 57000.6574615287
                       value_low: 56650.5866347198
                       value_close: 56787.2920819528
                       value_count: 0
-                    - time_period_start: '2024-09-05T10:00:00+00:00'
-                      time_period_end: '2024-09-05T11:00:00+00:00'
-                      time_open: '2024-09-05T10:00:00+00:00'
-                      time_close: '2024-09-05T10:59:59.9+00:00'
+                    - time_period_start: '2024-09-05T10:00:00Z'
+                      time_period_end: '2024-09-05T11:00:00Z'
+                      time_open: '2024-09-05T10:00:00Z'
+                      time_close: '2024-09-05T10:59:59.9Z'
                       value_open: 56787.2920819528
                       value_high: 56788.3686345929
                       value_low: 56786.7251004355
