@@ -300,7 +300,7 @@
           "Filings"
         ],
         "summary": "Query SEC filing metadata",
-        "description": "Retrieves metadata for SEC filings based on various filter criteria with pagination and sorting support.\n\n### Available Sort Fields\n\nField Name | Description\n-----------|-------------\nAccessionNumber | SEC filing accession number\nFilingDate | Date when filing was submitted\nAcceptanceDateTime | Date and time of filing acceptance\nReportDate | Date of the report\nSize | Size of the filing document\n\n### Date Format\nAll dates must be provided in YYYY-MM-DD format\n\n### Form Types\nForm types can be provided as comma-separated values, e.g.: \"10-K,8-K,10-Q\"\n\n### Pagination\nResults are always paginated. When `page_size` or `page_number` are omitted, defaults apply\n(`page_size`: 50, `page_number`: 1). Maximum `page_size` is 200. Use `page_number` to fetch additional pages.\n\n:::tip\nFor optimal performance, use date ranges and form types to narrow down your search\n:::",
+        "description": "Retrieves metadata for SEC filings based on various filter criteria with pagination and sorting support.\n\n### Available Sort Fields\n\nField Name | Description\n-----------|-------------\nAccessionNumber | SEC filing accession number\nFilingDate | Date when filing was submitted\nAcceptanceDateTime | Day of filing acceptance (date only)\nReportDate | Date of the report\nSize | Size of the filing document\n\n### Filing and Acceptance Times\n`filing_date` is the official SEC filing date (an Eastern business day). `acceptance_date_time_utc` is the exact\ntime EDGAR accepted the filing, in UTC (EDGAR pages show it in US Eastern time). A filing accepted after 17:30 Eastern\ngets the next business day as `filing_date`. `acceptance_date_time` keeps only the day of acceptance (always midnight).\n\n### Date Format\nAll dates must be provided in YYYY-MM-DD format\n\n### Form Types\nForm types can be provided as comma-separated values, e.g.: \"10-K,8-K,10-Q\"\n\n### Pagination\nResults are always paginated. When `page_size` or `page_number` are omitted, defaults apply\n(`page_size`: 50, `page_number`: 1). Maximum `page_size` is 200. Use `page_number` to fetch additional pages.\n\n:::tip\nFor optimal performance, use date ranges and form types to narrow down your search\n:::",
         "operationId": "sec_list_filings",
         "parameters": [
           {
@@ -329,9 +329,27 @@
             }
           },
           {
+            "name": "filing_date_start",
+            "in": "query",
+            "description": "Filter by filing date start (inclusive), format YYYY-MM-DD",
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "filing_date_end",
+            "in": "query",
+            "description": "Filter by filing date end (inclusive), format YYYY-MM-DD",
+            "schema": {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          },
+          {
             "name": "filling_date_start",
             "in": "query",
-            "description": "Filter by filling date start (inclusive), format YYYY-MM-DD",
+            "description": "Alias of filing_date_start, kept for existing clients",
             "schema": {
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
               "type": "string"
@@ -340,7 +358,7 @@
           {
             "name": "filling_date_end",
             "in": "query",
-            "description": "Filter by filling date end (inclusive), format YYYY-MM-DD",
+            "description": "Alias of filing_date_end, kept for existing clients",
             "schema": {
               "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
               "type": "string"
@@ -431,7 +449,8 @@
                       "accession_number": "0001140361-21-012345",
                       "filing_date": "2021-03-15",
                       "report_date": "2020-12-31",
-                      "acceptance_date_time": "2021-03-15T16:30:00.0000000Z",
+                      "acceptance_date_time": "2021-03-15T00:00:00.0000000Z",
+                      "acceptance_date_time_utc": "2021-03-15T20:30:00.0000000Z",
                       "act": "34",
                       "form": "10-K",
                       "file_number": "001-12345",
@@ -549,21 +568,19 @@
           {
             "name": "sort_by",
             "in": "query",
-            "description": "Field to sort by (default: AccessionNumber)",
+            "description": "Field to sort by. Omitted sort uses FilingDate.",
             "schema": {
               "pattern": "^(AccessionNumber|FormType|FilingDate|CompanyName|CIK|DocumentFilename|DocumentDescription)$",
-              "type": "string",
-              "default": "AccessionNumber"
+              "type": "string"
             }
           },
           {
             "name": "sort_order",
             "in": "query",
-            "description": "Sort order (asc or desc). Defaults to asc",
+            "description": "Sort order (asc or desc). Omitted order is desc when sort_by is omitted, otherwise asc.",
             "schema": {
               "pattern": "^(asc|desc)$",
-              "type": "string",
-              "default": "asc"
+              "type": "string"
             }
           }
         ],
@@ -876,6 +893,7 @@
           },
           "filing_date": {
             "type": "string",
+            "description": "Official SEC filing date of this submission (the \"Filing Date\" EDGAR shows, an Eastern business day).\nA submission accepted after 17:30 Eastern (22:00 for Section 16 forms 3, 4, 5) gets the next business day,\nso this can be later than the Eastern calendar day of `acceptance_date_time_utc`.\nFor an amendment (e.g. 10-K/A) this is the amendment's own filing date.",
             "format": "date"
           },
           "report_date": {
@@ -885,6 +903,13 @@
           },
           "acceptance_date_time": {
             "type": "string",
+            "description": "Day on which SEC EDGAR accepted the filing, without the time of day: always midnight\n(`T00:00:00.0000000Z`) of the UTC calendar day of acceptance. Kept unchanged for existing clients;\nuse `acceptance_date_time_utc` for the exact time.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "acceptance_date_time_utc": {
+            "type": "string",
+            "description": "Exact time at which SEC EDGAR accepted the filing, in UTC with second precision (EDGAR\n`acceptanceDateTime`; EDGAR pages show the same instant in US Eastern time, e.g. accepted\n2026-11-03 08:05:15 EST = `2026-11-03T13:05:15.0000000Z`). Omitted (null) when EDGAR has no time of day for\nthe filing (mostly filings before 2003) and for filings stored before this field existed that have not\nbeen re-imported yet.",
             "format": "date-time",
             "nullable": true
           },
