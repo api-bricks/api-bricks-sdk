@@ -12,6 +12,41 @@ info:
 servers:
   - url: https://api.sec.finfeedapi.com
 paths:
+  /v1/company-facts:
+    get:
+      tags:
+        - Company Facts
+      summary: Get stored SEC company facts for a CIK
+      description: "Returns the stored EDGAR company facts JSON object for the requested CIK.\nThe payload is the same object extracted from the daily companyfacts archive."
+      operationId: sec_get_company_facts
+      parameters:
+        - name: cik
+          in: query
+          description: Central Index Key (CIK)
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mvc.ValidationProblemDetails'
+        '404':
+          description: Company facts not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mvc.ProblemDetails'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mvc.ProblemDetails'
   /v1/download:
     get:
       tags:
@@ -804,3 +839,6 @@ tags:
   - name: Download
     description: Download original filing documents directly from the SEC EDGAR archive.
     x-displayName: Download
+  - name: Company Facts
+    description: Return stored SEC XBRL company facts for a CIK.
+    x-displayName: Company Facts
